@@ -1,0 +1,11 @@
+<h2 mat-dialog-title>{{ datos.encabezado }}</h2>
+<mat-dialog-content>
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Nombre del País</mat-label>
+    <input matInput [(ngModel)]="datos.pais.nombre" />
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton="outlined" (click)="cerrar()">Cancelar</button>
+  <button matButton="filled" color="primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>

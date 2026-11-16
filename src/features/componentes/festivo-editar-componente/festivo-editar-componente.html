@@ -1,0 +1,47 @@
+<h2 mat-dialog-title>{{ datos.encabezado }}</h2>
+<mat-dialog-content>
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Nombre del Festivo</mat-label>
+    <input matInput [(ngModel)]="datos.festivo.nombre" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>País</mat-label>
+    <mat-select [(ngModel)]="datos.festivo.pais" [compareWith]="compararObjetos">
+      @for (p of datos.paises; track p.id) {
+      <mat-option [value]="p">{{ p.nombre }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Tipo de Festivo</mat-label>
+    <mat-select [(ngModel)]="datos.festivo.tipo" [compareWith]="compararObjetos">
+      @for (t of datos.tipos; track t.id) {
+      <mat-option [value]="t">{{ t.tipo }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <div style="display: flex; gap: 10px;">
+    <mat-form-field appearance="fill" style="flex: 1;">
+      <mat-label>Día</mat-label>
+      <input matInput type="number" [(ngModel)]="datos.festivo.dia" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" style="flex: 1;">
+      <mat-label>Mes</mat-label>
+      <input matInput type="number" [(ngModel)]="datos.festivo.mes" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" style="flex: 1;">
+      <mat-label>Días Pascua</mat-label>
+      <input matInput type="number" [(ngModel)]="datos.festivo.diasPascua" />
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button matButton="outlined" (click)="cerrar()">Cancelar</button>
+  <button matButton="filled" color="primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>

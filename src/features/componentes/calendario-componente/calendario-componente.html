@@ -1,0 +1,43 @@
+<mat-toolbar>
+  <div class="barraTituloCRUD">
+    Consulta de Calendario Festivo
+  </div>
+</mat-toolbar>
+
+<div style="padding: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+  <mat-form-field appearance="fill">
+    <mat-label>País</mat-label>
+    <mat-select [(ngModel)]="idPaisSeleccionado">
+      @for (p of paises; track p.id) {
+      <mat-option [value]="p.id">{{ p.nombre }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Año</mat-label>
+    <input matInput type="number" [(ngModel)]="anio" />
+  </mat-form-field>
+
+  <button matButton="filled" color="primary" (click)="listarFestivos()">
+    Listar Festivos
+  </button>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Verificar Fecha</mat-label>
+    <input matInput [matDatepicker]="picker" [(ngModel)]="fechaVerificar" />
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <button matButton="tonal" color="accent" (click)="verificarFecha()">
+    Verificar
+  </button>
+</div>
+
+<div style="padding: 0 16px;">
+  <ngx-datatable [headerHeight]="50" [footerHeight]="50"
+                 [rows]="festivos" [columns]="columnas" class="dark" [limit]="15"
+                 [columnMode]="modoColumna.force">
+  </ngx-datatable>
+</div>
