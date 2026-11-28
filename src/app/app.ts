@@ -3,22 +3,7 @@ import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { NgFor, NgIf } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { ReferenciasMaterialModule } from '../shared/modulos/referencias-material.module';
-import { Usuario } from '../shared/entidades/uimport { TestBed } from '@angular/core/testing';
-
-import { UsuarioServicio } from './usuario-servicio';
-
-describe('UsuarioServicio', () => {
-  let service: UsuarioServicio;
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(UsuarioServicio);
-  });
-
-  it('should be created', () => {
-    expect(service).toBeTruthy();
-  });
-});suario';
+import { Usuario } from '../shared/entidades/usuario';
 import { UsuarioServicio } from '../core/servicio/usuario-servicio';
 import { AutorizacionServicio } from '../core/servicio/autorizacion-servicio';
 import { LoginComponente } from '../features/componentes/login-componente/login-componente';
