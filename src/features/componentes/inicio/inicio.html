@@ -1,10 +1,46 @@
-<div style="padding: 32px; text-align: center;">
+<div style="padding: 40px 24px; text-align: center; max-width: 1000px; margin: 0 auto;">
   <h1>Gestión y Consulta de Festivos</h1>
-  <p>Seleccione una opción del menú superior o acceda directamente:</p>
-  <div style="display: flex; justify-content: center; gap: 16px; margin-top: 24px;">
+  <p style="color: #666; font-size: 16px;">
+    Seleccione una opción del menú superior o acceda directamente a los módulos del sistema:
+  </p>
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px;">
     <button matButton="filled" color="primary" routerLink="/calendario">Consultar Calendario</button>
     <button matButton="tonal" routerLink="/festivos">Administrar Festivos</button>
     <button matButton="outlined" routerLink="/paises">Países</button>
     <button matButton="outlined" routerLink="/tipos">Tipos de Festivo</button>
+  </div>
+
+  <!-- Sección visual en reemplazo del video -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 48px; text-align: left;">
+
+    <div style="border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; background: #fafafa;">
+      <h3 style="margin-top: 0; color: #3f51b5;">📅 Calendario</h3>
+      <p style="margin-bottom: 0; color: #555; font-size: 14px;">
+        Verifica si una fecha específica es día festivo o consulta todos los festivos de un año por país.
+      </p>
+    </div>
+
+    <div style="border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; background: #fafafa;">
+      <h3 style="margin-top: 0; color: #3f51b5;">🎉 Festivos</h3>
+      <p style="margin-bottom: 0; color: #555; font-size: 14px;">
+        Crea, edita y administra las fechas festivas fijas, trasladables o basadas en Pascua.
+      </p>
+    </div>
+
+    <div style="border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; background: #fafafa;">
+      <h3 style="margin-top: 0; color: #3f51b5;">🌎 Países</h3>
+      <p style="margin-bottom: 0; color: #555; font-size: 14px;">
+        Gestiona el catálogo de países disponibles para asociar sus respectivos calendarios festivos.
+      </p>
+    </div>
+
+    <div style="border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; background: #fafafa;">
+      <h3 style="margin-top: 0; color: #3f51b5;">🏷️ Tipos de Festivo</h3>
+      <p style="margin-bottom: 0; color: #555; font-size: 14px;">
+        Configura las reglas de cálculo para cada tipo de día festivo en el sistema.
+      </p>
+    </div>
+
   </div>
 </div>
